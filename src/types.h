@@ -1197,8 +1197,8 @@ names_list_type listname##_list = {.type=0, .names = {&listname, COUNT(listname)
 #define KEY_VALUE_LIST(listname, ...) const key_value_type listname[] = __VA_ARGS__; \
 names_list_type listname##_list = {.type=1, .kv_pairs= {(key_value_type*)&listname, COUNT(listname)}}
 
-//misaligned data == CRASH!! on PSP
-#ifndef __PSP__
+//misaligned data == CRASH!! on PSP and other strict-alignment platforms (e.g. IRIX/MIPS)
+#if !defined(__PSP__) && !defined(__sgi)
 #pragma pack(push,1)
 #endif
 typedef struct fixes_options_type {
@@ -1364,7 +1364,7 @@ typedef struct custom_options_type {
 
 	byte no_mouse_in_ending;
 } custom_options_type;
-#ifndef __PSP__
+#if !defined(__PSP__) && !defined(__sgi)
 #pragma pack(pop)
 #endif
 
