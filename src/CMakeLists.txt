@@ -18,9 +18,19 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${SDLPoP_SOURCE_DIR}/..")
 
 #set(SDL2 "/usr/local/Cellar/sdl2/2.0.5")
 
+# On IRIX use SGUG SDL2
+if ((CMAKE_SYSTEM_NAME STREQUAL "IRIX" OR CMAKE_SYSTEM_NAME STREQUAL "IRIX64") AND NOT(DEFINED SDL2))
+    set(SDL2 "/usr/sgug")
+endif()
+
 if (NOT(WIN32) AND (DEFINED SDL2))
     include_directories(${SDL2}/include/SDL2)
-    link_directories(${SDL2}/lib)
+    if (CMAKE_SYSTEM_NAME STREQUAL "IRIX" OR CMAKE_SYSTEM_NAME STREQUAL "IRIX64")
+        # IRIX keeps 32-bit libraries under lib32
+        link_directories(${SDL2}/lib32)
+    else()
+        link_directories(${SDL2}/lib)
+    endif()
 endif()
 
 if (WIN32)
