@@ -591,6 +591,7 @@ void play_seq() {
 				}
 				// fallthrough!
 			case SEQ_JMP: // jump
+			{
 				#if defined(__PSP__) || defined(__sgi)
 				word command1 = (word)*(SEQTBL_0 + Char.curr_seq);
 				word command2 =  (word)*(SEQTBL_0 + Char.curr_seq+1);
@@ -600,6 +601,7 @@ void play_seq() {
 				Char.curr_seq = SDL_SwapLE16(*(const word*)(SEQTBL_0 + Char.curr_seq));
 				#endif
 				break;
+			}
 			case SEQ_UP: // up
 				--Char.curr_row;
 				start_chompers();
