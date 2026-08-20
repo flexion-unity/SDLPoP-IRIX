@@ -595,8 +595,7 @@ void play_seq() {
 				#if defined(__PSP__) || defined(__sgi)
 				word command1 = (word)*(SEQTBL_0 + Char.curr_seq);
 				word command2 =  (word)*(SEQTBL_0 + Char.curr_seq+1);
-				//for some reason, this works, but normal pointer cast crashes (?)
-				Char.curr_seq = SDL_SwapLE16(command1 | (command2<<8));
+				Char.curr_seq = command1 | (command2<<8);
 				#else
 				Char.curr_seq = SDL_SwapLE16(*(const word*)(SEQTBL_0 + Char.curr_seq));
 				#endif
