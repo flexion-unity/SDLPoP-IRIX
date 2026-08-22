@@ -19,6 +19,12 @@ ifeq ($(OS),Darwin)
 CPPFLAGS += -D_THREAD_SAFE -DOSX
 endif
 
+# IRIX gates struct timeval / gettimeofday() behind _BSD_TYPES (or _BSD_COMPAT) in
+# /usr/include/sys/time.h; without it they're invisible under -std=c99.
+ifneq (,$(filter IRIX IRIX64,$(OS)))
+CPPFLAGS += -D_BSD_TYPES
+endif
+
 all: $(BIN)
 
 clean:

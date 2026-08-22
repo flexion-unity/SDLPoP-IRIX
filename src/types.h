@@ -35,6 +35,20 @@ The authors of this program may be contacted at https://forum.princed.org
 # include <SDL_image.h>
 #endif
 
+#if defined(__sgi)
+// On IRIX (SGI O2), SDL_GetPerformanceCounter() jumps backward by about a
+// minute's worth of ticks after roughly a minute of uptime, and SDL_AddTimer's callback
+// never fires at all.
+#include <sys/time.h>
+static inline Uint64 irix_performance_counter(void) {
+	struct timeval tv;
+	gettimeofday(&tv, NULL);
+	return (Uint64)tv.tv_sec * 1000000ULL + (Uint64)tv.tv_usec;
+}
+#define SDL_GetPerformanceCounter() irix_performance_counter()
+#define SDL_GetPerformanceFrequency() ((Uint64)1000000ULL)
+#endif
+
 #if SDL_BYTEORDER != SDL_LIL_ENDIAN
 //#error This program is not (yet) prepared for big endian CPUs, please contact the author.
 #endif
