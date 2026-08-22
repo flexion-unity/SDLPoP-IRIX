@@ -64,9 +64,9 @@ int ini_load(const char *filename,
 		} else if ((cnt = fscanf(f, " %63[^=;\n] = %255[^;\n]", name, value))) {
 			if (cnt == 1)
 				*value = 0;
-			for (s = name + strlen(name) - 1; s > name && isspace(*s); s--)
+			for (s = name + strlen(name) - 1; s > name && isspace((unsigned char)*s); s--)
 				*s = 0;
-			for (s = value + strlen(value) - 1; s > value && isspace(*s); s--)
+			for (s = value + strlen(value) - 1; s > value && isspace((unsigned char)*s); s--)
 				*s = 0;
 			report(section, name, value);
 		}

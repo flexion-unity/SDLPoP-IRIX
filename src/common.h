@@ -48,6 +48,27 @@ extern "C" {
 #endif
 #endif
 
+#ifdef __sgi
+static inline char *sdlpop_strdup(const char *s) {
+    size_t len = strlen(s) + 1;
+    char *copy = malloc(len);
+    if (copy != NULL) {
+        memcpy(copy, s, len);
+    }
+    return copy;
+}
+#define strdup sdlpop_strdup
+
+static inline size_t sdlpop_strnlen(const char *s, size_t maxlen) {
+    size_t len = 0;
+    while (len < maxlen && s[len] != '\0') {
+        len++;
+    }
+    return len;
+}
+#define strnlen sdlpop_strnlen
+#endif
+
 // S_ISREG and S_ISDIR may not be defined under MSVC
 #ifndef S_ISREG
 #define S_ISREG(mode)  (((mode) & S_IFMT) == S_IFREG)

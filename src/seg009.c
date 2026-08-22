@@ -3801,10 +3801,12 @@ void do_simple_wait(int timer_index) {
 	if ((replaying && skipping_replay) || is_validate_mode) return;
 #endif
 	update_screen();
-	while (! has_timer_stopped(timer_index)) {
+	// Always poll events at least once per frame, even if the timer has already elapsed
+	// otherwise input never gets processed on a system too slow to keep up with the target fps.
+	do {
 		SDL_Delay(1);
 		process_events();
-	}
+	} while (! has_timer_stopped(timer_index));
 }
 
 word word_1D63A = 1;
@@ -3813,12 +3815,14 @@ int do_wait(int timer_index) {
 	if ((replaying && skipping_replay) || is_validate_mode) return 0;
 #endif
 	update_screen();
-	while (! has_timer_stopped(timer_index)) {
+	// Always poll events (and check for pause/escape) even if the timer has already elapsed.
+	// Otherwise input never gets processed on a slow system (looking at you, slow R5k SGI O2)
+	do {
 		SDL_Delay(1);
 		process_events();
 		int key = do_paused();
 		if (key != 0 && (word_1D63A != 0 || key == 0x1B)) return 1;
-	}
+	} while (! has_timer_stopped(timer_index));
 	return 0;
 }
 
